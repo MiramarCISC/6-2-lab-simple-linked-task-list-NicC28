@@ -5,7 +5,14 @@ using namespace std;
 
 // Returns true if priority is from 1 to 5
 bool isValidPriority(int priority) {
-    return priority >= 1 && priority <= 5;
+    if (priority >= 1 && priority <= 5)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }
 
 // Creates a new task, defaulting to priority 1 if the provided priority is invalid
@@ -15,9 +22,12 @@ Task createTask(string description, int priority) {
     task.description = description;
     task.completed = false;
 
-    if (isValidPriority(priority)) {
+    if (isValidPriority(priority)) 
+    {
         task.priority = priority;
-    } else {
+    } 
+    else 
+    {
         task.priority = 1;
     }
     
@@ -40,7 +50,8 @@ int countTasks(const TaskNode* head) {
 
     const TaskNode* current = head;
 
-    while (current != nullptr) {
+    while (current != nullptr) 
+    {
         count++;
         current = current->next;
     }
@@ -52,8 +63,12 @@ int countTasks(const TaskNode* head) {
 TaskNode* findTask(TaskNode* head, string description) {
     TaskNode* current = head;
 
-    while (current != nullptr) {
-        if (current->data.description == description) return current;
+    while (current != nullptr)
+     {
+        if (current->data.description == description)
+        {
+            return current;
+        } 
 
         current = current->next;
     }
@@ -65,7 +80,8 @@ TaskNode* findTask(TaskNode* head, string description) {
 bool markTaskComplete(TaskNode* head, string description) {
     TaskNode* targetNode = findTask(head, description);
 
-    if (targetNode != nullptr) {
+    if (targetNode != nullptr) 
+    {
         targetNode->data.completed = true;
         return true;
     }
@@ -78,7 +94,8 @@ int removeCompletedTasks(TaskNode*& head) {
     int removedCount = 0;
 
     // Case 1: Completed tasks at the head of the list
-    while (head != nullptr && head->data.completed) {
+    while (head != nullptr && head->data.completed)
+     {
         TaskNode* temp = head;
         head = head->next;
         delete temp;
@@ -86,7 +103,10 @@ int removeCompletedTasks(TaskNode*& head) {
     }
 
     // Case 2: Completed tasks inside the rest of the list
-    if (head == nullptr) return removedCount;
+    if (head == nullptr) 
+    {
+        return removedCount;
+    }
 
     TaskNode* current = head->next;
     TaskNode* previous = head;
@@ -100,7 +120,9 @@ int removeCompletedTasks(TaskNode*& head) {
             delete temp;
 
             removedCount++;
-        } else {
+        } 
+        else 
+        {
             // No deletion, just moves both pointers forward
             previous = current;
             current = current->next;
